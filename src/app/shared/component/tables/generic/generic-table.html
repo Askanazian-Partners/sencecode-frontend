@@ -1,0 +1,30 @@
+<div cdkDrag cdkDragBoundary=".frame" id="{{windowData.id}}" class="window window-size-{{windowData.size}}" (mousedown)="focus()">
+    <div cdkDragHandle class="window-menu">
+      <span class="window-heading unselectable">{{windowData.title}}</span>
+      <div class="close" >
+        <mat-icon svgIcon="window-close"></mat-icon>
+      </div>
+    </div>
+
+  <ng-container *ngIf="showFilter" >
+    <ng-container *ngFor="let control of filterFormArray; index as i">
+      <mat-form-field>
+        <input matInput (keyup)="applyFilter($event)" [formControl]="control" placeholder="{{getColName(i)}}">
+      </mat-form-field>
+    </ng-container>
+  </ng-container>
+
+  <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8"  (matSortChange)="onMatSortChange()">
+
+    <ng-container *ngFor="let col of displayedColumns; index as i">
+      <ng-container matColumnDef="{{col}}">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>{{displayedColumnsNames[i]}}</th>
+        <td mat-cell *matCellDef="let element"> {{element[col]}} </td>
+      </ng-container>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns" class="custom-table-row"></tr>
+    <tr mat-row (click)="logId(row.uuid)" *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+</div>
